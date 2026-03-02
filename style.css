@@ -1,0 +1,169 @@
+
+
+
+/* formatting standard */ 
+body 
+{ 
+    width: 50%;
+    width: 50%;
+    margin: auto;     padding: 10px;
+   line-height: 1.6; 
+   font-family: 'Inter', sans-serif; 
+    margin-top: 40px;
+    margin-bottom: 50px;
+
+}
+
+.image {width: 100%; }
+
+/* formatting caption to differentiate from text*/
+
+figcaption { font-size: 0.7rem;
+  color: #353434;
+  margin-top: 0.25rem; }
+
+/*reducing image size to not overpower page */
+.aboutimage {
+  display: block;
+  width: min(500px, 100%);
+  height: auto;
+  margin: 0 auto;
+    
+}
+
+
+
+/*byline formatting*/
+.byline {
+font-style:oblique;
+  color: #312f2f;
+ font-size: 0.95em;
+  margin-bottom: 20px;
+
+}
+
+/* expanding video to the entire page and making it responsive*/
+
+.videoembed {
+width: 100%;
+  margin: 40px 0;
+}
+.videoembed iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9; /* adopted from ChatGPT to keep videos in the proper ratio when the screen size changes  */
+  display: block;
+}
+
+nav 
+{     width: 100%;
+    margin: auto; 
+  justify-content: center;
+  background-color: rgb(199, 193, 193); 
+     font-family: Arial, Helvetica, sans-serif; 
+  display: flex;
+  gap: 24px;
+  padding: 20px; 
+  font-weight: 500;
+  font-size: 1.2em; 
+
+}
+
+
+/* formatting adopted by ChatGPT to be able to format the sidebar as needed. Adjustments were made in the width and style to match my intended style for the sidebar.  */
+.menu-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* This styling pertains to when the sidebar is closed */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -210px;           
+  width: 240px;
+  height: 100vh;
+  background: rgb(199, 193, 193);
+  padding: 32px 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+/* This styling pertains to when the sidebar is clicked on and the color of text when the pages have been navigated to */
+
+.sidebar a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* This keeps the sidebar to the left of the screen*/
+
+.sidebar.open {
+  left: 0;
+}
+
+/* These prevent readers to engage with the story when the sidebar is open to prevent confusion */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 999;
+}
+
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* These style the look of the sidebar and the page  */
+.top-nav {
+  text-align: center;
+  padding: 24px;
+}
+
+
+#site-name {
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+/*mobile accessibility */
+
+@media (orientation:portrait) {
+    #content { 
+        width: 100%;
+
+    }
+    h1 {font-size: 2em}
+    body { 
+        font-size: 1.5em ;
+    }
+
+}
